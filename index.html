@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor Auténtico — Recetas de Cocina Española y del Mundo</title>
+<meta name="description" content="Descubre las mejores recetas caseras: fáciles, rápidas y deliciosas. Cocina española, postres, platos internacionales y mucho más.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- ===== GOOGLE ADSENSE (reemplaza con tu publisher ID) ===== -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<style>
+  :root {
+    --cream: #faf6f0;
+    --warm: #f5ede0;
+    --terra: #c8521a;
+    --terra-light: #e8703a;
+    --olive: #4a5c2f;
+    --olive-light: #6b7f48;
+    --charcoal: #1e1a17;
+    --mid: #5c5047;
+    --light-mid: #9c8d7e;
+    --border: #e0d4c3;
+    --white: #ffffff;
+    --shadow: rgba(30,26,23,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: var(--charcoal);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--terra-light); }
+  nav { display: flex; gap: 28px; }
+  nav a {
+    color: #c9bfb3;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--terra-light); }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--charcoal);
+    padding: 70px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(200,82,26,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(74,92,47,0.15) 0%, transparent 55%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--terra);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 18px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--terra-light); font-style: italic; }
+  .hero p {
+    color: #b0a495;
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto 30px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .search-bar {
+    display: flex;
+    max-width: 480px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 50px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .search-bar input {
+    flex: 1;
+    border: none;
+    padding: 14px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    color: var(--charcoal);
+    background: transparent;
+  }
+  .search-bar button {
+    background: var(--terra);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  .search-bar button:hover { background: var(--terra-light); }
+
+  /* ---- AD BANNER ---- */
+  .ad-banner {
+    background: var(--warm);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 12px;
+  }
+  .ad-label {
+    font-size: 0.68rem;
+    color: var(--light-mid);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  /* Simulación visual del banner AdSense (728x90) */
+  .ad-placeholder {
+    display: inline-block;
+    width: 728px;
+    max-width: 100%;
+    height: 90px;
+    background: linear-gradient(135deg, #e8ddd0, #d9cfc4);
+    border: 1px dashed #baa898;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--light-mid);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ---- CATEGORIES ---- */
+  .section { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+  .section-title span { color: var(--terra); }
+  .view-all {
+    color: var(--terra);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .view-all:hover { color: var(--terra-light); }
+
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px;
+  }
+  .cat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px var(--shadow);
+    border-color: var(--terra-light);
+  }
+  .cat-icon { font-size: 2.2rem; margin-bottom: 10px; display: block; }
+  .cat-name { font-size: 0.85rem; font-weight: 500; color: var(--mid); }
+
+  /* ---- FEATURED RECIPE ---- */
+  .featured-section { background: var(--olive); padding: 60px 0; }
+  .featured-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .featured-grid { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+  .featured-img {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #2a3a1a;
+  }
+  .featured-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+  }
+  .recipe-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--terra);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .featured-text .tag {
+    color: #a8c27a;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .featured-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .featured-text p { color: #c5d4a8; margin-bottom: 24px; font-size: 0.97rem; }
+  .recipe-meta { display: flex; gap: 24px; margin-bottom: 28px; }
+  .meta-item { text-align: center; }
+  .meta-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--terra-light); display: block; }
+  .meta-lbl { font-size: 0.75rem; color: #a8bfa0; text-transform: uppercase; letter-spacing: 1px; }
+  .btn-recipe {
+    display: inline-block;
+    background: var(--terra);
+    color: #fff;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-recipe:hover { background: var(--terra-light); transform: translateY(-2px); }
+
+  /* ---- RECIPE CARDS ---- */
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .recipe-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .recipe-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(30,26,23,0.14);
+  }
+  .card-img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    background: var(--warm);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-img-wrap { position: relative; }
+  .card-img-wrap img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+  .card-category {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(30,26,23,0.75);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .card-save {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+  }
+  .card-save:hover { background: var(--terra); color: #fff; }
+  .card-body { padding: 18px 20px 20px; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .card-desc { font-size: 0.85rem; color: var(--light-mid); margin-bottom: 14px; line-height: 1.5; }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--mid);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .card-meta span { display: flex; align-items: center; gap: 5px; }
+  .card-difficulty {
+    margin-left: auto;
+    background: var(--warm);
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--olive);
+  }
+
+  /* ---- AD RECT (300x250) ---- */
+  .ad-rect-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0;
+  }
+  .ad-rect {
+    width: 300px;
+    height: 250px;
+    background: linear-gradient(135deg, #ede3d8, #ddd0c3);
+    border: 1px dashed #baa898;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: var(--light-mid);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ---- TIPS STRIP ---- */
+  .tips-strip {
+    background: var(--terra);
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .tips-inner { max-width: 900px; margin: 0 auto; }
+  .tips-strip h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: #fff;
+    margin-bottom: 32px;
+  }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .tip {
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 22px 18px;
+    color: #fff;
+    backdrop-filter: blur(4px);
+  }
+  .tip-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+  .tip h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+  .tip p { font-size: 0.82rem; opacity: 0.82; line-height: 1.5; }
+
+  /* ---- NEWSLETTER ---- */
+  .newsletter { background: var(--warm); padding: 70px 24px; text-align: center; }
+  .nl-inner { max-width: 540px; margin: 0 auto; }
+  .nl-inner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+  }
+  .nl-inner p { color: var(--mid); margin-bottom: 24px; }
+  .nl-form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .nl-form input {
+    flex: 1;
+    min-width: 220px;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 13px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+  .nl-form input:focus { border-color: var(--terra); }
+  .nl-form button {
+    background: var(--charcoal);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 26px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nl-form button:hover { background: var(--terra); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--charcoal);
+    color: #8a7d72;
+    padding: 48px 24px 28px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 768px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .footer-logo span { color: var(--terra-light); }
+  .footer-desc { font-size: 0.85rem; line-height: 1.6; }
+  .footer-col h5 {
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a {
+    color: #8a7d72;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--terra-light); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 1px solid #2e2620;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.78rem;
+  }
+  .footer-legal { display: flex; gap: 20px; }
+  .footer-legal a { color: #8a7d72; text-decoration: none; transition: color 0.2s; }
+  .footer-legal a:hover { color: var(--terra-light); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card-anim {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .card-anim.visible { opacity: 1; transform: none; }
+
+  /* ---- STAR RATING ---- */
+  .stars { color: #e8a020; font-size: 0.82rem; }
+
+  /* ---- AD SIDEBAR SIMULATION ---- */
+  .content-with-sidebar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 48px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .content-with-sidebar { grid-template-columns: 1fr; }
+  }
+  .sidebar-ad {
+    position: sticky;
+    top: 90px;
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .sidebar-ad .ad-label { margin-bottom: 10px; }
+  .sidebar-ad-box {
+    width: 100%;
+    height: 600px;
+    background: linear-gradient(160deg, #ede3d8, #d8ccbe);
+    border: 1px dashed #baa898;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    color: var(--light-mid);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= HEADER ======= -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">Sabor <span>Auténtico</span></a>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Recetas</a>
+      <a href="#">Categorías</a>
+      <a href="#">Tips</a>
+      <a href="#">Blog</a>
+      <a href="#">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ======= HERO ======= -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">🍳 +500 Recetas Caseras</div>
+    <h1>Cocina con<br><em>sabor de verdad</em></h1>
+    <p>Recetas fáciles, rápidas y deliciosas para cocinar en casa. Desde la cocina española hasta los sabores del mundo.</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Busca una receta... ej: paella, tortilla...">
+      <button>Buscar →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= AD BANNER TOP (728x90) ======= -->
+<div class="ad-banner">
+  <div class="ad-label">Publicidad</div>
+  <!-- ADSENSE LEADERBOARD: reemplaza este div por el código de AdSense -->
+  <div class="ad-placeholder">Anuncio 728×90 — Google AdSense</div>
+  <!-- <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX"></ins> -->
+</div>
+
+<!-- ======= CATEGORIES ======= -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Explorar por <span>categoría</span></h2>
+    <a href="#" class="view-all">Ver todas →</a>
+  </div>
+  <div class="cats-grid">
+    <a href="#" class="cat-card"><span class="cat-icon">🥘</span><span class="cat-name">Arroces</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🥗</span><span class="cat-name">Ensaladas</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🍝</span><span class="cat-name">Pasta</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🥩</span><span class="cat-name">Carnes</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🐟</span><span class="cat-name">Pescados</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🍰</span><span class="cat-name">Postres</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🥙</span><span class="cat-name">Tapas</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🥣</span><span class="cat-name">Sopas</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">🌱</span><span class="cat-name">Vegano</span></a>
+    <a href="#" class="cat-card"><span class="cat-icon">⏱️</span><span class="cat-name">Rápidas</span></a>
+  </div>
+</div>
+
+<!-- ======= FEATURED RECIPE ======= -->
+<section class="featured-section">
+  <div class="featured-inner">
+    <div class="featured-grid">
+      <div class="featured-img">
+        <img src="https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=800&q=80" alt="Paella Valenciana" loading="lazy">
+        <div class="recipe-badge">⭐ Receta del mes</div>
+      </div>
+      <div class="featured-text">
+        <span class="tag">🥘 Arroces · Cocina Española</span>
+        <h2>Paella Valenciana Auténtica</h2>
+        <p>La receta tradicional que las abuelas valencianas han guardado durante generaciones. Con pollo, conejo y judías verdes, cocinada a fuego lento sobre leña.</p>
+        <div class="recipe-meta">
+          <div class="meta-item">
+            <span class="meta-num">45'</span>
+            <span class="meta-lbl">Tiempo</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-num">6</span>
+            <span class="meta-lbl">Personas</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-num">★ 4.9</span>
+            <span class="meta-lbl">Valoración</span>
+          </div>
+        </div>
+        <a href="#" class="btn-recipe">Ver receta completa →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= RECIPE GRID + SIDEBAR AD ======= -->
+<div class="content-with-sidebar">
+  <div>
+    <div class="section-header" style="margin-bottom:28px;">
+      <h2 class="section-title">Recetas <span>populares</span></h2>
+      <a href="#" class="view-all">Ver todas →</a>
+    </div>
+
+    <div class="recipes-grid">
+
+      <!-- CARD 1 -->
+      <a href="#" class="recipe-card card-anim">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=500&q=75" alt="Tortilla Española" loading="lazy">
+          <span class="card-category">Tapas</span>
+          <button class="card-save" onclick="event.preventDefault()">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Tortilla Española Perfecta</div>
+          <div class="card-desc">El secreto está en el punto de la patata y en dejarla jugosa por dentro. Receta clásica infalible.</div>
+          <div class="card-meta">
+            <span>⏱ 30 min</span>
+            <span class="stars">★★★★★</span>
+            <span class="card-difficulty">Fácil</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 2 -->
+      <a href="#" class="recipe-card card-anim">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500&q=75" alt="Pasta Carbonara" loading="lazy">
+          <span class="card-category">Pasta</span>
+          <button class="card-save" onclick="event.preventDefault()">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Pasta Carbonara Original</div>
+          <div class="card-desc">La auténtica receta italiana sin nata. Solo huevo, guanciale, pecorino y mucha técnica.</div>
+          <div class="card-meta">
+            <span>⏱ 20 min</span>
+            <span class="stars">★★★★☆</span>
+            <span class="card-difficulty">Media</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 3 -->
+      <a href="#" class="recipe-card card-anim">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=75" alt="Tarta de Queso" loading="lazy">
+          <span class="card-category">Postres</span>
+          <button class="card-save" onclick="event.preventDefault()">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Tarta de Queso La Viña</div>
+          <div class="card-desc">La famosa tarta de queso vasca con corazón cremoso y exterior caramelizado. Solo 5 ingredientes.</div>
+          <div class="card-meta">
+            <span>⏱ 55 min</span>
+            <span class="stars">★★★★★</span>
+            <span class="card-difficulty">Fácil</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 4 -->
+      <a href="#" class="recipe-card card-anim">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500&q=75" alt="Gazpacho" loading="lazy">
+          <span class="card-category">Sopas</span>
+          <button class="card-save" onclick="event.preventDefault()">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Gazpacho Andaluz Clásico</div>
+          <div class="card-desc">Refrescante, saludable y listo en 10 minutos. El verano en un vaso con tomate de temporada.</div>
+          <div class="card-meta">
+            <span>⏱ 10 min</span>
+            <span class="stars">★★★★★</span>
+            <span class="card-difficulty">Muy fácil</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 5 -->
+      <a href="#" class="recipe-card card-anim">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=500&q=75" alt="Croquetas" loading="lazy">
+          <span class="card-category">Tapas</span>
+          <button class="card-save" onclick="event.preventDefault()">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Croquetas de Jamón Ibérico</div>
+          <div class="card-desc">Cremosas por dentro y crujientes por fuera. El secreto está en la bechamel bien trabajada.</div>
+          <div class="card-meta">
+            <span>⏱ 90 min</span>
+            <span class="stars">★★★★★</span>
+            <span class="card-difficulty">Media</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 6 -->
+      <a href="#" class="recipe-card card-anim">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1588168333986-5078d3ae3976?w=500&q=75" alt="Pollo al horno" loading="lazy">
+          <span class="card-category">Carnes</span>
+          <button class="card-save" onclick="event.preventDefault()">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Pollo al Horno con Hierbas</div>
+          <div class="card-desc">Jugoso, aromático y con la piel perfectamente dorada. Receta familiar de domingo con patatas.</div>
+          <div class="card-meta">
+            <span>⏱ 70 min</span>
+            <span class="stars">★★★★☆</span>
+            <span class="card-difficulty">Fácil</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- AD IN-CONTENT (320x100) -->
+    <div class="ad-rect-wrap" style="margin-top:40px;">
+      <div>
+        <div class="ad-label" style="text-align:center;margin-bottom:6px;">Publicidad</div>
+        <div class="ad-rect">Anuncio 300×250 — Google AdSense</div>
+        <!-- <ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX"></ins> -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR CON AD 300x600 -->
+  <aside class="sidebar-ad">
+    <div class="ad-label">Publicidad</div>
+    <div class="sidebar-ad-box">Anuncio 300×600<br>Half Page Ad<br>Google AdSense</div>
+    <!-- <ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client="ca-pub-XXXX" data-ad-slot="XXXX"></ins> -->
+  </aside>
+</div>
+
+<!-- ======= TIPS STRIP ======= -->
+<section class="tips-strip">
+  <div class="tips-inner">
+    <h3>✨ Tips de cocina profesional</h3>
+    <div class="tips-grid">
+      <div class="tip">
+        <span class="tip-icon">🔪</span>
+        <h4>El cuchillo correcto</h4>
+        <p>Un buen cuchillo de chef bien afilado es más seguro y eficiente que uno barato. Invierte en calidad.</p>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🧂</span>
+        <h4>Salar bien</h4>
+        <p>Sala el agua de la pasta como el mar. La sal da sabor desde dentro, no solo por fuera.</p>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🌡️</span>
+        <h4>Temperatura ambiente</h4>
+        <p>Saca la carne del frigo 30 minutos antes de cocinarla para una cocción uniforme.</p>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🫒</span>
+        <h4>Aceite de oliva virgen</h4>
+        <p>Usa AOVE para aliñar en frío y aceite de oliva refinado para frituras a alta temperatura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= NEWSLETTER ======= -->
+<section class="newsletter">
+  <div class="nl-inner">
+    <h3>📬 Recetas cada semana</h3>
+    <p>Suscríbete y recibe cada lunes una receta nueva, trucos de temporada y guías de cocina directamente en tu email.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="tu@email.com">
+      <button>Suscribirme gratis</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">Sabor <span>Auténtico</span></span>
+      <p class="footer-desc">El destino online para los amantes de la buena cocina. Recetas probadas, trucos de chef y todo el sabor de la gastronomía española y del mundo.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Recetas</h5>
+      <ul>
+        <li><a href="#">Más populares</a></li>
+        <li><a href="#">Recetas rápidas</a></li>
+        <li><a href="#">Cocina española</a></li>
+        <li><a href="#">Postres</a></li>
+        <li><a href="#">Recetas veganas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Categorías</h5>
+      <ul>
+        <li><a href="#">Arroces</a></li>
+        <li><a href="#">Tapas y aperitivos</a></li>
+        <li><a href="#">Carnes y aves</a></li>
+        <li><a href="#">Pescados</a></li>
+        <li><a href="#">Ensaladas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Blog</h5>
+      <ul>
+        <li><a href="#">Tips de cocina</a></li>
+        <li><a href="#">Ingredientes de temporada</a></li>
+        <li><a href="#">Utensilios recomendados</a></li>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sabor Auténtico. Todos los derechos reservados.</span>
+    <div class="footer-legal">
+      <a href="#">Política de Privacidad</a>
+      <a href="#">Política de Cookies</a>
+      <a href="#">Aviso Legal</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Animate cards on scroll
+  const cards = document.querySelectorAll('.card-anim');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => observer.observe(c));
+
+  // Save button toggle
+  document.querySelectorAll('.card-save').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.background = btn.textContent === '♥' ? 'var(--terra)' : '';
+      btn.style.color = btn.textContent === '♥' ? '#fff' : '';
+    });
+  });
+
+  // Search demo
+  document.querySelector('.search-bar button').addEventListener('click', () => {
+    const q = document.querySelector('.search-bar input').value;
+    if (q) alert(`Buscando: "${q}"\n\n(Conecta tu backend o buscador para mostrar resultados)`);
+  });
+
+  // Newsletter demo
+  document.querySelector('.nl-form button').addEventListener('click', () => {
+    const email = document.querySelector('.nl-form input').value;
+    if (email) {
+      document.querySelector('.nl-form').innerHTML = '<p style="color:var(--olive);font-weight:600;font-size:1.05rem">✅ ¡Suscripción confirmada! Revisa tu email.</p>';
+    }
+  });
+
+  // AdSense auto ads (descomentar cuando tengas cuenta aprobada)
+  // (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+</body>
+</html>
